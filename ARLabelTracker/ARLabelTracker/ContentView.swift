@@ -8,14 +8,46 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var viewModel = ARViewModel()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ZStack {
+            // AR View
+            ARViewContainer(viewModel: viewModel)
+                .ignoresSafeArea()
+
+            // UI Overlay
+            VStack {
+                // Top status bar
+                TrackingStatusView(
+                    trackingState: viewModel.trackingState,
+                    planesDetected: viewModel.planesDetected,
+                    labelCount: viewModel.labels.count,
+                    hasLiDAR: viewModel.hasLiDAR
+                )
+                .padding(.top, 50)
+
+                Spacer()
+
+                // Instruction hint
+                if viewModel.trackingState == .normal && viewModel.planesDetected > 0 && viewModel.labels.isEmpty {
+                    Text("Tap on a surface to place a label")
+                        .font(.callout)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(.ultraThinMaterial)
+                        .clipShape(Capsule())
+                        .padding(.bottom, 40)
+                }
+            }
         }
-        .padding()
+        .onAppear {
+            viewModel.startSession()
+        }
+        .onDisappear {
+            viewModel.pauseSession()
+        }
+        .labelDialogs(viewModel: viewModel)
     }
 }
 
