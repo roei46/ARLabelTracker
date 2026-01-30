@@ -31,6 +31,8 @@ The AR code is isolated in `ARManager` so the views stay clean.
 ### LiDAR (Bonus)
 On LiDAR devices, the app uses `sceneReconstruction = .mesh` so you can place labels on curved surfaces like mugs or bottles, not just flat planes.
 
+*Note: Tested on iPhone 13 (non-Pro) which lacks LiDAR. The fallback to plane-based placement was verified. LiDAR path is implemented but untested on physical LiDAR device.*
+
 ### Design Notes
 
 **Why UIViewRepresentable for AR?**
@@ -48,9 +50,9 @@ Tap → raycast → hit point in 3D → create `AnchorEntity` at that position �
 ---
 
 ## Requirements
-- iOS 18.0+
+- iOS 26.0+
 - Physical device (no simulator support for ARKit)
-- Xcode 15+
+- Xcode 16+
 
 ---
 

@@ -54,11 +54,6 @@ final class ARManager: NSObject, ObservableObject {
         return config
     }
 
-    // MARK: - Initialization
-    override init() {
-        super.init()
-    }
-
     // MARK: - Public Methods
 
     /// Sets up the ARView and starts the session
