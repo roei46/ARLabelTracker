@@ -243,7 +243,7 @@ final class ARManager: NSObject, ObservableObject {
         planeAnchors[anchor.identifier] = anchorEntity
         planeSizes[anchor.identifier] = (width, depth)
     }
-
+    
     private func updatePlaneVisualization(for anchor: ARPlaneAnchor) {
         guard let anchorEntity = planeAnchors[anchor.identifier] else { return }
 
@@ -306,8 +306,8 @@ extension ARManager: ARSessionDelegate {
     func session(_ session: ARSession, didAdd anchors: [ARAnchor]) {
         for anchor in anchors {
             if let planeAnchor = anchor as? ARPlaneAnchor {
-                addPlaneVisualization(for: planeAnchor)
                 DispatchQueue.main.async { [weak self] in
+                    self?.addPlaneVisualization(for: planeAnchor)
                     self?.planesDetected += 1
                 }
             }
@@ -317,7 +317,9 @@ extension ARManager: ARSessionDelegate {
     func session(_ session: ARSession, didUpdate anchors: [ARAnchor]) {
         for anchor in anchors {
             if let planeAnchor = anchor as? ARPlaneAnchor {
-                updatePlaneVisualization(for: planeAnchor)
+                DispatchQueue.main.async { [weak self] in
+                    self?.updatePlaneVisualization(for: planeAnchor)
+                }
             }
         }
     }
@@ -325,9 +327,10 @@ extension ARManager: ARSessionDelegate {
     func session(_ session: ARSession, didRemove anchors: [ARAnchor]) {
         for anchor in anchors {
             if anchor is ARPlaneAnchor {
-                removePlaneVisualization(for: anchor.identifier)
+                let anchorID = anchor.identifier
                 DispatchQueue.main.async { [weak self] in
                     guard let self = self else { return }
+                    self.removePlaneVisualization(for: anchorID)
                     self.planesDetected = max(0, self.planesDetected - 1)
                 }
             }

@@ -45,10 +45,10 @@ final class LabelEntityBuilder {
         return m
     }()
 
-    /// Pre-warm text mesh generation (call on app start to reduce first-label lag)
+    /// Pre-warm text mesh generation to reduce first-label lag
     static func warmUp() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            _ = MeshResource.generateText("W", extrusionDepth: 0.001, font: .systemFont(ofSize: 0.04))
+        DispatchQueue.main.async {
+            _ = MeshResource.generateText("W", extrusionDepth: 0.001, font: .systemFont(ofSize: 0.04, weight: .medium))
         }
     }
 

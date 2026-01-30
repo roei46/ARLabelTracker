@@ -7,8 +7,12 @@
 
 import SwiftUI
 
-struct ARMainView: View {
-    @StateObject private var viewModel = ARViewModel()
+struct ARMainView<VM: ARViewModelProtocol>: View {
+    @StateObject private var viewModel: VM
+    
+    init(viewModel: VM = ARViewModel()) {
+          _viewModel = StateObject(wrappedValue: viewModel)
+      }
 
     var body: some View {
         ZStack {

@@ -9,7 +9,7 @@ import SwiftUI
 import RealityKit
 
 struct ARViewContainer: UIViewRepresentable {
-    let viewModel: ARViewModel
+    let viewModel: any ARViewModelProtocol
 
     func makeUIView(context: Context) -> ARView {
         viewModel.getARView()

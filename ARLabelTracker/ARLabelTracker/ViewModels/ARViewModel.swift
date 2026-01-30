@@ -9,7 +9,24 @@ import Foundation
 import Combine
 import RealityKit
 
-final class ARViewModel: ObservableObject {
+protocol ARViewModelProtocol: AnyObject, ObservableObject {
+    var trackingState: ARTrackingState { get set }
+    var planesDetected: Int { get set }
+    var labels: [ARLabel] { get set }
+    var hasLiDAR: Bool { get set }
+    var showLabelInput: Bool { get set }
+    var selectedLabelID: UUID? { get set }
+    
+    func getARView() -> ARView
+    func startSession()
+    func pauseSession()
+    func cancelLabelCreation()
+    func createLabel(name: String)
+    func updateLabel(id: UUID, newName: String)
+    func deleteLabel(id: UUID)
+}
+
+final class ARViewModel: ARViewModelProtocol {
 
     // MARK: - Published Properties
     @Published var trackingState: ARTrackingState = .notAvailable

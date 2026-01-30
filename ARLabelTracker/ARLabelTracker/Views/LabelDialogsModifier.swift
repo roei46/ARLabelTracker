@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-struct LabelDialogsModifier: ViewModifier {
-    @ObservedObject var viewModel: ARViewModel
+struct LabelDialogsModifier<VM: ARViewModelProtocol>: ViewModifier {
+    @ObservedObject var viewModel: VM
 
     @State private var labelText: String = ""
     @State private var showEditAlert: Bool = false
@@ -87,7 +87,7 @@ struct LabelDialogsModifier: ViewModifier {
 }
 
 extension View {
-    func labelDialogs(viewModel: ARViewModel) -> some View {
+    func labelDialogs<VM: ARViewModelProtocol>(viewModel: VM) -> some View {
         modifier(LabelDialogsModifier(viewModel: viewModel))
     }
 }
