@@ -63,6 +63,11 @@ Tap → raycast → hit point in 3D → create `AnchorEntity` at that position �
 
 ---
 
+## Tests
+Run unit tests with `Cmd+U`. Tests cover model initialization, tracking state descriptions, and equality checks.
+
+---
+
 ## Limitations
 - Labels don't persist between sessions
 - Single user only
