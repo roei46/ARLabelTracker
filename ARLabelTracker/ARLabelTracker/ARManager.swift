@@ -11,43 +11,6 @@ import RealityKit
 import Combine
 import UIKit
 
-/// Represents the current AR tracking state
-enum ARTrackingState: Equatable {
-    case notAvailable
-    case limited(reason: ARCamera.TrackingState.Reason?)
-    case normal
-
-    var description: String {
-        switch self {
-        case .notAvailable:
-            return "AR Not Available"
-        case .limited(let reason):
-            switch reason {
-            case .initializing:
-                return "Initializing..."
-            case .excessiveMotion:
-                return "Slow down"
-            case .insufficientFeatures:
-                return "More light needed"
-            case .relocalizing:
-                return "Relocalizing..."
-            case .none:
-                return "Limited tracking"
-            @unknown default:
-                return "Limited tracking"
-            }
-        case .normal:
-            return "Tracking"
-        }
-    }
-}
-
-/// Result of a raycast hit
-struct RaycastHitResult {
-    let position: SIMD3<Float>
-    let anchor: ARAnchor?
-}
-
 final class ARManager: NSObject, ObservableObject {
 
     // MARK: - Published Properties
@@ -62,6 +25,7 @@ final class ARManager: NSObject, ObservableObject {
     private(set) var arView: ARView?
 
     // MARK: - Plane Visualization
+    
     private var planeAnchors: [UUID: AnchorEntity] = [:]
     private var planeSizes: [UUID: (Float, Float)] = [:]
 
@@ -268,12 +232,8 @@ final class ARManager: NSObject, ObservableObject {
         let width = extent.width
         let depth = extent.height
 
-        let color: UIColor = anchor.alignment == .horizontal
-            ? UIColor(red: 0.3, green: 0.8, blue: 0.7, alpha: 1.0)
-            : UIColor(red: 0.9, green: 0.6, blue: 0.3, alpha: 1.0)
-
         // Create outline using 4 edge boxes
-        let borderEntity = createPlaneOutline(width: width, depth: depth, color: color)
+        let borderEntity = PlaneVisualizationHelper.createOutline(width: width, depth: depth, isHorizontal: anchor.alignment == .horizontal)
 
         // Position at anchor
         let anchorEntity = AnchorEntity(anchor: anchor)
@@ -282,36 +242,6 @@ final class ARManager: NSObject, ObservableObject {
         arView.scene.addAnchor(anchorEntity)
         planeAnchors[anchor.identifier] = anchorEntity
         planeSizes[anchor.identifier] = (width, depth)
-    }
-
-    private func createPlaneOutline(width: Float, depth: Float, color: UIColor) -> Entity {
-        let container = Entity()
-        let thickness: Float = 0.006
-
-        var material = UnlitMaterial()
-        material.color = .init(tint: color)
-
-        let hMesh = MeshResource.generateBox(width: width, height: thickness, depth: thickness)
-        let vMesh = MeshResource.generateBox(width: thickness, height: thickness, depth: depth)
-
-        let topEdge = ModelEntity(mesh: hMesh, materials: [material])
-        topEdge.position = SIMD3(0, 0, -depth / 2)
-
-        let bottomEdge = ModelEntity(mesh: hMesh, materials: [material])
-        bottomEdge.position = SIMD3(0, 0, depth / 2)
-
-        let leftEdge = ModelEntity(mesh: vMesh, materials: [material])
-        leftEdge.position = SIMD3(-width / 2, 0, 0)
-
-        let rightEdge = ModelEntity(mesh: vMesh, materials: [material])
-        rightEdge.position = SIMD3(width / 2, 0, 0)
-
-        container.addChild(topEdge)
-        container.addChild(bottomEdge)
-        container.addChild(leftEdge)
-        container.addChild(rightEdge)
-
-        return container
     }
 
     private func updatePlaneVisualization(for anchor: ARPlaneAnchor) {
@@ -333,10 +263,7 @@ final class ARManager: NSObject, ObservableObject {
         // Remove old outline and create new one
         anchorEntity.children.removeAll()
 
-        let color: UIColor = anchor.alignment == .horizontal
-            ? UIColor(red: 0.3, green: 0.8, blue: 0.7, alpha: 1.0)
-            : UIColor(red: 0.9, green: 0.6, blue: 0.3, alpha: 1.0)
-        let borderEntity = createPlaneOutline(width: newWidth, depth: newDepth, color: color)
+        let borderEntity = PlaneVisualizationHelper.createOutline(width: newWidth, depth: newDepth, isHorizontal: anchor.alignment == .horizontal)
         anchorEntity.addChild(borderEntity)
         planeSizes[anchor.identifier] = (newWidth, newDepth)
     }

@@ -17,7 +17,7 @@ struct ARLabelTrackerApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ARMainView()
         }
     }
 }

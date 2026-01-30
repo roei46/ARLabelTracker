@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct ARMainView: View {
     @StateObject private var viewModel = ARViewModel()
 
     var body: some View {
@@ -52,5 +52,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    ARMainView()
 }
