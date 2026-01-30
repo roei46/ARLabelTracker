@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D29A6C9C2F2CE1230071DDBC /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = D29A6C9B2F2CE1230071DDBC /* README.md */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		D29A6C532F2CC0940071DDBC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +31,7 @@
 		D29A6C452F2CC0920071DDBC /* ARLabelTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ARLabelTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D29A6C522F2CC0940071DDBC /* ARLabelTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ARLabelTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D29A6C5C2F2CC0940071DDBC /* ARLabelTrackerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ARLabelTrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D29A6C9B2F2CE1230071DDBC /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +80,7 @@
 		D29A6C3C2F2CC0920071DDBC = {
 			isa = PBXGroup;
 			children = (
+				D29A6C9B2F2CE1230071DDBC /* README.md */,
 				D29A6C472F2CC0920071DDBC /* ARLabelTracker */,
 				D29A6C552F2CC0940071DDBC /* ARLabelTrackerTests */,
 				D29A6C5F2F2CC0940071DDBC /* ARLabelTrackerUITests */,
@@ -212,6 +218,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D29A6C9C2F2CE1230071DDBC /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
